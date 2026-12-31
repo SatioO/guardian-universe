@@ -75,7 +75,6 @@ def test_muhurat_2026_carries_its_circular_hours():
     calendar = _committed()
     # Muhurat 2026 (Sunday 8 November): the circulars of 2026-10-19 gave the
     # equity hours, pre-open 14:05-14:20 and the session 14:20-15:30.
-    assert calendar.sessions_awaiting_hours() == []
     rows = calendar.rows()
     for venue in ("NSE", "BSE"):
         (row,) = _find(rows, venue, "2026-11-08", "session")
@@ -85,6 +84,55 @@ def test_muhurat_2026_carries_its_circular_hours():
             "15:30",
         ), venue
         assert date(2026, 11, 8) in calendar.trading_inputs(venue)[1], venue
+
+
+def test_2027_carries_the_circulars_of_2026_12_22():
+    calendar = _committed()
+    rows = calendar.rows()
+
+    def days(venue: str, kind: str) -> list[str]:
+        return [
+            r.day.isoformat() for r in rows if (r.venue, r.kind, r.day.year) == (venue, kind, 2027)
+        ]
+
+    # Weekday closures alone: nine more holidays of 2027 fall on a weekend.
+    mornings = [
+        "2027-03-10",
+        "2027-03-22",
+        "2027-04-14",
+        "2027-04-15",
+        "2027-04-19",
+        "2027-05-17",
+        "2027-06-16",
+    ]
+    shut_everywhere = ["2027-01-26", "2027-03-26", "2027-10-29"]
+    for venue in ("NSE", "BSE"):
+        assert days(venue, "closed") == sorted(mornings + shut_everywhere), venue
+        assert days(venue, "session") == [], venue
+    assert days("MCX", "closed") == shut_everywhere
+    assert all(date.fromisoformat(d).weekday() < 5 for d in days("NSE", "closed"))
+    # MCX: New Year's evening is shut, and each equity holiday but three trades
+    # from 17:00. The first of them is before US daylight saving starts on 14
+    # March, so its evening runs to 23:55.
+    hours = {
+        r.day.isoformat(): (_hm(r.open_seconds), _hm(r.close_seconds))
+        for r in rows
+        if (r.venue, r.kind, r.day.year) == ("MCX", "session", 2027)
+    }
+    assert hours == {
+        "2027-01-01": ("09:00", "17:00"),
+        "2027-03-10": ("17:00", "23:55"),
+        **{day: ("17:00", "23:30") for day in mornings[1:]},
+    }
+
+
+def test_muhurat_2027_waits_for_its_hours_and_is_closed_until_then():
+    calendar = _committed()
+    assert calendar.sessions_awaiting_hours() == [
+        "NSE 2027-10-29",
+        "BSE 2027-10-29",
+        "MCX 2027-10-29",
+    ]
 
 
 def test_the_committed_calendar_carries_each_venues_closures_and_partial_days():
@@ -104,10 +152,10 @@ def test_only_verified_years_are_covered():
     rows = _committed().rows()
     covered = {(r.venue, r.day.year) for r in rows if r.kind == "covered"}
     assert covered == {
-        *(("NSE", year) for year in range(2021, 2027)),
-        ("BSE", 2025),
-        ("BSE", 2026),
+        *(("NSE", year) for year in range(2021, 2028)),
+        *(("BSE", year) for year in range(2025, 2028)),
         ("MCX", 2026),
+        ("MCX", 2027),
     }
     assert _find(rows, "NSE", "2024-01-22", "closed")
 
