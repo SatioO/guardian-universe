@@ -6,14 +6,15 @@
   ],
   "venues": {
     "NSE": {
-      "source": "NSE Capital Market trading-holiday circulars: 2025 CMTR65587; 2026 CMTR71775, amended by CMTR72260 (2026-01-15); 2021-2024 verified against NSE's archive (a bhavcopy present or absent for every day, 2026-10-25), special-session hours from the cited circulars",
+      "source": "NSE Capital Market trading-holiday circulars: 2025 CMTR65587; 2026 CMTR71775, amended by CMTR72260 (2026-01-15); 2027 CMTR78111 (2026-12-22); 2021-2024 verified against NSE's archive (a bhavcopy present or absent for every day, 2026-10-25), special-session hours from the cited circulars",
       "coveredYears": [
         2021,
         2022,
         2023,
         2024,
         2025,
-        2026
+        2026,
+        2027
       ],
       "closures": {
         "2021": [
@@ -116,6 +117,18 @@
           "2026-11-10",
           "2026-11-24",
           "2026-12-25"
+        ],
+        "2027": [
+          "2027-01-26",
+          "2027-03-10",
+          "2027-03-22",
+          "2027-03-26",
+          "2027-04-14",
+          "2027-04-15",
+          "2027-04-19",
+          "2027-05-17",
+          "2027-06-16",
+          "2027-10-29"
         ]
       },
       "sessions": [
@@ -222,14 +235,19 @@
           "open": "14:20",
           "close": "15:30",
           "source": "NSE and BSE Muhurat circulars of 2026-10-19 (equity: pre-open 14:05-14:20, session 14:20-15:30; equity derivatives run to 15:40)"
+        },
+        {
+          "date": "2027-10-29",
+          "label": "Muhurat 2027 (Diwali Laxmi Pujan): NSE CMTR78111 lists it, timings to be notified; add hours when the circular is out"
         }
       ]
     },
     "BSE": {
-      "source": "BSE equity calendar: 2025 master circular; 2026 notice 20251212-8, amended by notice 20260112-8 (2026-01-15)",
+      "source": "BSE equity calendar: 2025 master circular; 2026 notice 20251212-8, amended by notice 20260112-8 (2026-01-15); 2027 notice 20261222-8",
       "coveredYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "closures": {
         "2025": [
@@ -265,6 +283,18 @@
           "2026-11-10",
           "2026-11-24",
           "2026-12-25"
+        ],
+        "2027": [
+          "2027-01-26",
+          "2027-03-10",
+          "2027-03-22",
+          "2027-03-26",
+          "2027-04-14",
+          "2027-04-15",
+          "2027-04-19",
+          "2027-05-17",
+          "2027-06-16",
+          "2027-10-29"
         ]
       },
       "sessions": [
@@ -299,13 +329,18 @@
           "open": "14:20",
           "close": "15:30",
           "source": "NSE and BSE Muhurat circulars of 2026-10-19 (equity: pre-open 14:05-14:20, session 14:20-15:30; equity derivatives run to 15:40)"
+        },
+        {
+          "date": "2027-10-29",
+          "label": "Muhurat 2027 (Diwali Laxmi Pujan): BSE notice 20261222-8 lists it, timings to be notified; add hours when the circular is out"
         }
       ]
     },
     "MCX": {
-      "source": "MCX circular 636-2025 (2026 holidays: full closures, morning- and evening-session closures) and circular 068/2026 (hours from 2026-03-09; the evening close follows US daylight saving: 23:30 in it, 23:55 out of it)",
+      "source": "MCX circular 636-2025 (2026 holidays: full closures, morning- and evening-session closures), circular MCX/TRD/719/2026 (2027 holidays, the same way) and circular 068/2026 (hours from 2026-03-09; the evening close follows US daylight saving: 23:30 in it, 23:55 out of it)",
       "coveredYears": [
-        2026
+        2026,
+        2027
       ],
       "closures": {
         "2026": [
@@ -313,6 +348,11 @@
           "2026-04-03",
           "2026-10-02",
           "2026-12-25"
+        ],
+        "2027": [
+          "2027-01-26",
+          "2027-03-26",
+          "2027-10-29"
         ]
       },
       "sessions": [
@@ -401,6 +441,58 @@
           "label": "morning session closed",
           "open": "17:00",
           "close": "23:55"
+        },
+        {
+          "date": "2027-01-01",
+          "label": "evening session closed",
+          "open": "09:00",
+          "close": "17:00"
+        },
+        {
+          "date": "2027-03-10",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:55"
+        },
+        {
+          "date": "2027-03-22",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-04-14",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-04-15",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-04-19",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-05-17",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-06-16",
+          "label": "morning session closed",
+          "open": "17:00",
+          "close": "23:30"
+        },
+        {
+          "date": "2027-10-29",
+          "label": "Muhurat 2027 (Diwali Laxmi Pujan): MCX/TRD/719/2026 lists it, timings to be notified; add hours when the circular is out"
         }
       ]
     }
